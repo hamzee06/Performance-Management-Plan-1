@@ -1,0 +1,108 @@
+/* Full-height container to center the content */
+.gradient-form {
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f0f2f5; /* Light gray background for better contrast */
+  }
+  
+  /* Image section for large screens */
+  #imgg {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1.5s ease-out; /* Fade-in animation */
+  }
+  
+  #imgg img {
+    max-width: 80%;
+    height: auto;
+    border-radius: 8px; /* Rounded corners */
+    transition: transform 0.3s ease; /* Smooth scaling effect */
+  }
+  
+  #imgg img:hover {
+    transform: scale(1.05); /* Slight zoom on hover */
+  }
+  
+  /* Styling for the form section */
+  .card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease; /* Smooth scale effect on hover */
+  }
+  
+  .card:hover {
+    transform: scale(1.02); /* Slight zoom on hover */
+  }
+  
+  .card-body {
+    padding: 2rem;
+    animation: slideIn 1s ease-out; /* Slide-in animation */
+  }
+  
+  h3 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #333;
+    margin-bottom: 1rem;
+  }
+  
+  .form-label {
+    font-size: 14px;
+    color: #555;
+  }
+  
+  .form-control-lg {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    transition: border-color 0.3s ease;
+  }
+  
+  .form-control-lg:focus {
+    border-color: #17a2b8;
+    box-shadow: 0 0 5px rgba(23, 162, 184, 0.5);
+  }
+  
+  .btn-info {
+    background-color: #17a2b8;
+    border: none;
+    padding: 12px 20px;
+    font-size: 18px;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .btn-info:hover {
+    background-color: #138496;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  
+  /* Responsiveness for smaller screens */
+  @media (max-width: 991.98px) {
+    #imgg {
+      display: none;
+    }
+  
+    .gradient-form {
+      padding: 2rem;
+    }
+  }
+  

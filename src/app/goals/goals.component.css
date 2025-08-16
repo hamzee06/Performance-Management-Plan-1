@@ -1,0 +1,154 @@
+.navbar{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.header-left.logo{
+    height: 50px;
+}
+.header-center{
+    flex: 1;
+}
+.header-right{
+    font-size: 16px;
+    color: black;
+}
+
+
+.goals-h1{
+    text-align: center;
+    line-height: 1.2;
+
+}
+
+
+.goals-h2{
+    text-align: center;
+    line-height: 1.2;
+
+}
+.employee-info{
+    width: 100%;
+
+}
+.row1-table1{
+    width: 100%;
+    border: 1px solid black;
+}
+td{
+    border: 1px solid black;
+    background-color: blue;
+    height: 60px;
+}
+.input-form{
+    width: 100%;
+  
+    height: 80%;
+    border: none;
+    background-color: transparent;
+}
+.input-form:focus {
+    border: none;
+    outline: none;
+}
+.input-wrapper{
+    position: relative;
+    background-color: lightgray;
+    height: 50px;
+    width: 100%;
+}
+.text-danger{
+    position: absolute;
+    top: 25px;
+}
+.label1{
+color: white;
+}
+.Quarter_year_main_row{
+    border: 1px solid black;
+}
+
+/*quater1 css*/
+.quater1{
+   
+   
+   
+    width: 100%;
+}
+.quater1_label{
+    text-align: right;
+    width: 100%;
+}
+.form-select{
+    width: 100%;
+    cursor: pointer;
+    border-radius: 5px;
+    font-size: 16px;
+   color: black;
+   height: 100%;
+}
+.form-select:hover{
+    background-color:lightgrays;
+}
+.text-row{
+    border: 1px solid black;
+}
+.text-center{
+
+    text-align: center;
+    height: 120px;
+    border: 1px solid black;
+    background-color: blue;
+    color: white;
+}
+.input-wrapper{
+    position: relative;
+    background-color: white;
+    height:100%;
+    width: 100%;
+}
+
+.goals-col{
+    border: 1px solid black;
+    background-color: white;
+}
+.Expectations-col{
+    border: 1px solid black;
+    background-color: white;
+}
+.label{
+    background-color: blue;
+    color:white;
+}
+.Goals-textarea{
+    width: 100%;
+    height: 120px;
+    resize: none;
+    border: transparent;
+    border: none;
+    background-color: white;
+}
+.Expectations-textarea{
+width: 100%;
+height: 120px;
+resize: none;
+border: transparent;
+border: none;
+background-color: white;
+}
+.Remarks-texrarea{
+    width: 100%;
+height: 120px;
+resize: none;
+border: transparent;
+border: none;
+background-color: white;
+}
+
+#text-danger{
+    top:140px;
+}
+#employees{
+    width: 100%;
+    height: 100%;
+}

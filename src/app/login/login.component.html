@@ -1,0 +1,49 @@
+<section class="h-100 gradient-form" style=" overflow: hidden;">
+    <div class="container py-5 h-100" style="height: 100%; margin: 0; padding: 0;">
+      <div class="row d-flex justify-content-center align-items-center h-100">
+        <div class="col-lg-6 d-none d-lg-flex align-items-center justify-content-center" id="imgg">
+          <img src="https://www.speridian.com/wp-content/uploads/2023/05/speridian_logo.svg" alt="Login image" class="img-fluid">
+        </div>
+  
+        <div class="col-lg-6 d-flex align-items-center justify-content-center">
+          <div class="card rounded-3 text-black" style="width: 100%; max-width: 400px;">
+            <div class="card-body p-md-5 mx-md-4">
+              <div class="text-center">
+                <img src="images/nav.logo1.png" style="width: 185px;" alt="logo">
+              </div>
+  
+              <form [formGroup]="userform" (ngSubmit)="onsubmit()">
+                <h3 class="fw-normal mb-3 pb-3 text-center" style="letter-spacing: 1px;">Log In</h3>
+  
+                <div class="form-outline mb-4">
+                  <label class="form-label" for="form2Example11">Username</label>
+                  <input formControlName="email" name="email" type="email" id="form2Example11"
+                    class="form-control form-control-lg" placeholder="Phone number or email address" />
+                  <div class="text-danger"
+                    *ngIf="userform.controls['email'].invalid && (userform.controls['email'].touched || userform.controls['email'].dirty)">
+                    <span *ngIf="userform.controls['email'].errors?.['required']">This is required</span>
+                  </div>
+                </div>
+  
+                <div class="form-outline mb-4">
+                  <label class="form-label" for="form2Example22">Password</label>
+                  <input formControlName="password" name="password" type="password" id="form2Example22"
+                    class="form-control form-control-lg" placeholder="Enter Your password" />
+                  <div class="text-danger"
+                    *ngIf="userform.controls['password'].invalid && (userform.controls['password'].touched || userform.controls['password'].dirty)">
+                    <span *ngIf="userform.controls['password'].errors?.['required']">This is required</span>
+                  </div>
+                </div>
+  
+                <div class="text-center pt-1 mb-4">
+                  <button (click)="onsubmit()" data-mdb-button-init data-mdb-ripple-init
+                    class="btn btn-info btn-lg btn-block" type="button">Log in</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  

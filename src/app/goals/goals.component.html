@@ -1,0 +1,350 @@
+<nav class="navbar">
+    <div class="header-left">
+        <img src="images/nav.logo1.png" alt="logo" class="logo">
+    </div>
+    <div class="header-center">
+        <!-- this will create a space-->
+    </div>
+    <div class="header-right">
+        <span><b>Doc No. ST-PK/HR-OP’s/ 008</b></span>
+    </div>
+</nav>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="goals-h1 mt-5">
+            <h1>Welcome {{SelectedQuarter}}</h1>
+            <h2>Quarterly Objectives, Goals & <br>Accomplishments</h2>
+            <h3>Today's Date: {{this.today | date : 'dd-MM-yyyy'}}</h3>
+        </div>
+    </div>
+</div>
+<!--employee details-->
+<div class="row mt-5" id="employee-info">
+    <div class="col-lg-12">
+        <form [formGroup]="userform">
+            <table class="row1-table1">
+
+                <tr>
+                    <td><label class="label1">Employee Name:</label></td>
+                    <td>
+                        <div class="input-wrapper">
+                           
+                            <select (change)="onEmployeeChange($event)" id="employees">
+                                <option *ngFor="let employee of employees" [value]="employee.id">{{ employee.name }}</option>
+                              </select>
+                             
+                             
+                            <input type="text" class="input-form"
+                                formControlName="EmployeeName" readonly>
+                            <!-- <div class="text-danger"
+                                *ngIf="userform.controls['EmployeeName'].invalid &&(userform.controls['EmployeeName'] .touched || userform.controls['EmployeeName'] .dirty ||isFormSubimitted) ">
+                                <span *ngIf="userform.controls['EmployeeName'].errors?.['required']">This is
+                                    required</span>
+                            </div> -->
+                        </div>
+
+                    </td>
+
+                    <td><label class="label1">Manager Name:</label></td>
+                    <td>
+                        <div class="input-wrapper">
+                         
+                            <input type="text" placeholder="Enter Your Name" class="input-form"
+                                formControlName="ManagerName" readonly>
+                            <div class="text-danger"
+                                *ngIf="userform.controls['ManagerName'].invalid &&(userform.controls['ManagerName'] .touched || userform.controls['ManagerName'] .dirty ||isFormSubimitted) ">
+                                <span *ngIf="userform.controls['ManagerName'].errors?.['required']">This is
+                                    required</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td><label class="label1">Current Role:</label></td>
+                    <td>
+                        <div class="input-wrapper">
+                            <input type="text" placeholder="Enter Your Role" class="input-form"
+                                formControlName="CurrentRole" readonly>
+                            <div class="text-danger"
+                                *ngIf="userform.controls['CurrentRole'].invalid &&(userform.controls['CurrentRole'] .touched || userform.controls['CurrentRole'] .dirty ||isFormSubimitted) ">
+                                <span *ngIf="userform.controls['CurrentRole'].errors?.['required']">This is
+                                    required</span>
+                            </div>
+                        </div>
+                    </td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr>
+                    <td><label class="label1">Target Duration:</label></td>
+                    <td>
+                        <div class="input-wrapper">
+                            <select id="quarterSelect" class="form-select" (change)="onQuarterChange($event)">
+                                <option value="">Select the Quarter</option>
+                                <option value="Q1">Q1</option>
+                                <option value="Q2">Q2</option>
+                                <option value="Q3">Q3</option>
+                                <option value="Q4">Q4</option>
+                            </select>
+
+                            <input type="text" class="input-form" placeholder="">
+
+
+
+
+                        </div>
+
+                    </td>
+                    <td><label class="label1">Submitted Date:</label></td>
+                    <td>
+                        <div class="input-wrapper">
+                            <input type="date" formControlName="SubmittedDate" class="input-form" [attr.max]="maxDate"
+                                [attr.min]="minDate" [attr.disabled]="isDateDisabled ? true : null" >
+                            <div class="text-danger"
+                                *ngIf="userform.controls['SubmittedDate'].invalid && (isFormSubimitted || userform.controls['SubmittedDate'].dirty || userform.controls['SubmittedDate'].touched)">
+                                <span *ngIf="userform.controls['SubmittedDate'].errors?.['required']">Submitted Date is
+                                    required.</span>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </form>
+        <!--next portion start-->
+        <form [formGroup]="userform2">
+            <div *ngIf="SelectedQuarter">
+                <table class="table mt-5">
+                    <tr classs="text-row">
+                        <th class="text-center" id="head">Employee</th>
+                        <th class="text-center" id="head">Manager</th>
+                    </tr>
+                    <!--Q1-->
+                    <tr *ngIf="SelectedQuarter === 'Q1'">
+                        <td class="goals-col">
+                            <div class="input-wrapper">
+                                <label class="label"><b>Goals:</b></label>
+                                <textarea rows="3" class="Goals-textarea" placeholder="Write Your Goals"
+                                    formControlName="Goals"></textarea>
+                                <div class="text-danger" id="text-danger"
+                                    *ngIf="userform2.controls['Goals'].invalid &&(userform2.controls['Goals'] .touched || userform2.controls['Goals'] .dirty ||isFormSubimitted) ">
+                                    <span *ngIf="userform2.controls['Goals'].errors?.['required']">This is
+                                        required</span>
+                                </div>
+                            </div>
+
+                        </td>
+                        <td class="Expectations-col">
+                            <div class="input-wrapper">
+                                <label class="label"><b>Expectations:</b></label>
+                                <textarea class="Expectations-textarea" rows="3" placeholder="Write Your Expectations"
+                                    formControlName="Expectations"></textarea>
+                                <div class="text-danger" id="text-danger"
+                                    *ngIf="userform2.controls['Expectations'].invalid &&(userform2.controls['Expectations'] .touched || userform2.controls['Expectations'] .dirty ||isFormSubimitted) ">
+                                    <span *ngIf="userform2.controls['Expectations'].errors?.['required']">This is
+                                        required</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <!--achivements & remarks-->
+                    <tr *ngIf="SelectedQuarter === 'Q1'">
+                        <td class="goals-col">
+                            <div class="input-wrapper">
+                                <label class="label"><b>Achievements:</b></label>
+                                <textarea rows="3" class="Goals-textarea" placeholder="Write Your Achievements"
+                                    formControlName="Achievements"></textarea>
+                                <div class="text-danger" id="text-danger"
+                                    *ngIf="userform2.controls['Achievements'].invalid &&(userform2.controls['Achievements'] .touched || userform2.controls['Achievements'] .dirty ||isFormSubimitted) ">
+                                    <span *ngIf="userform2.controls['Achievements'].errors?.['required']">This is
+                                        required</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="Expectations-col">
+                            <div class="input-wrapper">
+                                <label class="label"><b>Remarks:</b></label>
+                                <textarea class="Remarks-texrarea" rows="3" placeholder="Write Your Rating"
+                                    formControlName="Remarks"></textarea>
+                                <div class="text-danger" id="text-danger"
+                                    *ngIf="userform2.controls['Remarks'].invalid &&(userform2.controls['Remarks'] .touched || userform2.controls['Remarks'] .dirty ||isFormSubimitted) ">
+                                    <span *ngIf="userform2.controls['Remarks'].errors?.['required']">This is
+                                        required</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <!--Q2-->
+                    <tr *ngIf="SelectedQuarter === 'Q2'">
+                        <td class="goals-col">
+                            <div class="input-wrapper">
+                                <label class="label"><b>Goals:</b></label>
+                                <textarea rows="3" class="Goals-textarea" placeholder="Write Your Goals"
+                                    formControlName="Goals"></textarea>
+                                <div class="text-danger" id="text-danger"
+                                    *ngIf="userform2.controls['Goals'].invalid &&(userform2.controls['Goals'] .touched || userform2.controls['Goals'] .dirty ||isFormSubimitted) ">
+                                    <span *ngIf="userform2.controls['Goals'].errors?.['required']">This is
+                                        required</span>
+                                </div>
+                            </div>
+
+                        </td>
+                        <td class="Expectations-col">
+                            <div class="input-wrapper">
+                                <label class="label"><b>Expectations:</b></label>
+                                <textarea class="Expectations-textarea" rows="3" placeholder="Write Your Expectations"
+                                    formControlName="Expectations"></textarea>
+                                <div class="text-danger" id="text-danger"
+                                    *ngIf="userform2.controls['Expectations'].invalid &&(userform2.controls['Expectations'] .touched || userform2.controls['Expectations'] .dirty ||isFormSubimitted) ">
+                                    <span *ngIf="userform2.controls['Expectations'].errors?.['required']">This is
+                                        required</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <!--achivements & remarks-->
+                    <tr *ngIf="SelectedQuarter === 'Q2'">
+                        <td class="goals-col">
+                            <div class="input-wrapper">
+                                <label class="label"><b>Achievements:</b></label>
+                                <textarea rows="3" class="Goals-textarea" placeholder="Write Your Achievements"
+                                    formControlName="Achievements"></textarea>
+                                <div class="text-danger" id="text-danger"
+                                    *ngIf="userform2.controls['Achievements'].invalid &&(userform2.controls['Achievements'] .touched || userform2.controls['Achievements'] .dirty ||isFormSubimitted) ">
+                                    <span *ngIf="userform2.controls['Achievements'].errors?.['required']">This is
+                                        required</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="Expectations-col">
+                            <div class="input-wrapper">
+                                <label class="label"><b>Remarks:</b></label>
+                                <textarea class="Remarks-texrarea" rows="3" placeholder="Write Your Rating"
+                                    formControlName="Remarks"></textarea>
+                                <div class="text-danger" id="text-danger"
+                                    *ngIf="userform2.controls['Remarks'].invalid &&(userform2.controls['Remarks'] .touched || userform2.controls['Remarks'] .dirty ||isFormSubimitted) ">
+                                    <span *ngIf="userform2.controls['Remarks'].errors?.['required']">This is
+                                        required</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <!--Q3-->
+                    <tr *ngIf="SelectedQuarter === 'Q3'">
+                        <td class="goals-col">
+                            <div class="input-wrapper">
+                                <label class="label"><b>Goals:</b></label>
+                                <textarea rows="3" class="Goals-textarea" placeholder="Write Your Goals"
+                                    formControlName="Goals"></textarea>
+                                <div class="text-danger" id="text-danger"
+                                    *ngIf="userform2.controls['Goals'].invalid &&(userform2.controls['Goals'] .touched || userform2.controls['Goals'] .dirty ||isFormSubimitted) ">
+                                    <span *ngIf="userform2.controls['Goals'].errors?.['required']">This is
+                                        required</span>
+                                </div>
+                            </div>
+
+                        </td>
+                        <td class="Expectations-col">
+                            <div class="input-wrapper">
+                                <label class="label"><b>Expectations:</b></label>
+                                <textarea class="Expectations-textarea" rows="3" placeholder="Write Your Expectations"
+                                    formControlName="Expectations"></textarea>
+                                <div class="text-danger" id="text-danger"
+                                    *ngIf="userform2.controls['Expectations'].invalid &&(userform2.controls['Expectations'] .touched || userform2.controls['Expectations'] .dirty ||isFormSubimitted) ">
+                                    <span *ngIf="userform2.controls['Expectations'].errors?.['required']">This is
+                                        required</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <!--achivements & remarks-->
+                    <tr *ngIf="SelectedQuarter === 'Q3'">
+                        <td class="goals-col">
+                            <div class="input-wrapper">
+                                <label class="label"><b>Achievements:</b></label>
+                                <textarea rows="3" class="Goals-textarea" placeholder="Write Your Achievements"
+                                    formControlName="Achievements"></textarea>
+                                <div class="text-danger" id="text-danger"
+                                    *ngIf="userform2.controls['Achievements'].invalid &&(userform2.controls['Achievements'] .touched || userform2.controls['Achievements'] .dirty ||isFormSubimitted) ">
+                                    <span *ngIf="userform2.controls['Achievements'].errors?.['required']">This is
+                                        required</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="Expectations-col">
+                            <div class="input-wrapper">
+                                <label class="label"><b>Remarks:</b></label>
+                                <textarea class="Remarks-texrarea" rows="3" placeholder="Write Your Rating"
+                                    formControlName="Remarks"></textarea>
+                                <div class="text-danger" id="text-danger"
+                                    *ngIf="userform2.controls['Remarks'].invalid &&(userform2.controls['Remarks'] .touched || userform2.controls['Remarks'] .dirty ||isFormSubimitted) ">
+                                    <span *ngIf="userform2.controls['Remarks'].errors?.['required']">This is
+                                        required</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <!--Q4-->
+                    <tr *ngIf="SelectedQuarter === 'Q4'">
+                        <td class="goals-col">
+                            <div class="input-wrapper">
+                                <label class="label"><b>Goals:</b></label>
+                                <textarea rows="3" class="Goals-textarea" placeholder="Write Your Goals"
+                                    formControlName="Goals"></textarea>
+                                <div class="text-danger" id="text-danger"
+                                    *ngIf="userform2.controls['Goals'].invalid &&(userform2.controls['Goals'] .touched || userform2.controls['Goals'] .dirty ||isFormSubimitted) ">
+                                    <span *ngIf="userform2.controls['Goals'].errors?.['required']">This is
+                                        required</span>
+                                </div>
+                            </div>
+
+                        </td>
+                        <td class="Expectations-col">
+                            <div class="input-wrapper">
+                                <label class="label"><b>Expectations:</b></label>
+                                <textarea class="Expectations-textarea" rows="3" placeholder="Write Your Expectations"
+                                    formControlName="Expectations"></textarea>
+                                <div class="text-danger" id="text-danger"
+                                    *ngIf="userform2.controls['Expectations'].invalid &&(userform2.controls['Expectations'] .touched || userform2.controls['Expectations'] .dirty ||isFormSubimitted) ">
+                                    <span *ngIf="userform2.controls['Expectations'].errors?.['required']">This is
+                                        required</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <!--achivements & remarks-->
+                    <tr *ngIf="SelectedQuarter === 'Q4'">
+                        <td class="goals-col">
+                            <div class="input-wrapper">
+                                <label class="label"><b>Achievements:</b></label>
+                                <textarea rows="3" class="Goals-textarea" placeholder="Write Your Achievements"
+                                    formControlName="Achievements"></textarea>
+                                <div class="text-danger" id="text-danger"
+                                    *ngIf="userform2.controls['Achievements'].invalid &&(userform2.controls['Achievements'] .touched || userform2.controls['Achievements'] .dirty ||isFormSubimitted) ">
+                                    <span *ngIf="userform2.controls['Achievements'].errors?.['required']">This is
+                                        required</span>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="Expectations-col">
+                            <div class="input-wrapper">
+                                <label class="label"><b>Remarks:</b></label>
+                                <textarea class="Remarks-texrarea" rows="3" placeholder="Write Your Rating"
+                                    formControlName="Remarks"></textarea>
+                                <div class="text-danger" id="text-danger"
+                                    *ngIf="userform2.controls['Remarks'].invalid &&(userform2.controls['Remarks'] .touched || userform2.controls['Remarks'] .dirty ||isFormSubimitted) ">
+                                    <span *ngIf="userform2.controls['Remarks'].errors?.['required']">This is
+                                        required</span>
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                    <button class="btn btn-primary me-md-2" type="button" (click)="onsubmit('Form Submit SucessFully')">Submit Form</button>
+
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
